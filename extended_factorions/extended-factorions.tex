@@ -1,0 +1,121 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{\bfseries Extended Factorions Near Every\\ Sufficiently Large Factorial}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2.1em}
+\begin{abstract}
+An extended factorion is a positive integer equal to the sum of the factorials
+of the values of contiguous blocks in its decimal expansion. For every
+sufficiently large integer \(M\), we construct an extended factorion of the
+form \(M!+O(M\log M)\). Its final block is \(M\), and every other block
+has at most two digits. In particular, there are infinitely many extended
+factorions.
+\end{abstract}
+
+\section{Definition and result}
+A block may begin with zeros. For example, the partition
+\[
+  6\mid4\mid02\mid3\mid7\mid4\mid18\mid4\mid7\mid4\mid12\mid2\mid6
+\]
+witnesses that \(6402374184741226\) is an extended factorion. The block
+\(\texttt{02}\) contributes \(2!\), and an all-zero block contributes \(0!=1\).
+Pickover discussed this grouping rule under the name \emph{factorions of
+the third kind} \cite{pickover}. The sequence is tabulated as OEIS A182478
+\cite{oeis}.
+
+\begin{theorem}\label{thm:main}
+Let \(D\) be the number of decimal digits of \(M!\). For every sufficiently
+large integer \(M\), there is an integer \(r\) with
+\[
+  0\le r\le 9!D+10M
+\]
+such that \(M!+r\) is an extended factorion with final block \(M\) and all
+other blocks of length at most two.
+\end{theorem}
+
+\section{Construction}
+\begin{lemma}\label{lem:pairs}
+Let \(x\) be a decimal string and \(R\ge 2\cdot99!\). The prefix \(x0^R\),
+where \(0^R\) denotes a string of \(R\) zeros, has partitions into blocks
+of length at most two whose factorial sums realize every integer in
+\([L,L+\lfloor |x|/2\rfloor]\), for some \(L\le 9!(|x|+R)\).
+\end{lemma}
+
+\begin{proof}
+Pair the digits of \(x\) from the left, leaving the last digit alone if
+necessary. A pair \(ab\) may be split or merged. If \(a=0\), the two
+sums differ by \(1\). If \(a>0\), then \(10a+b\ge10\) and \(10a+b\)
+exceeds both digits, so its factorial exceeds \(a!+b!\). In either case
+the difference is at most \(99!\).
+
+Independently pair the \(R\) zeros. Each split zero pair contributes \(2\),
+and each merged pair contributes \(1\). The zero run therefore realizes
+every sum from \(\lceil R/2\rceil\) to \(R\). Use the cheaper choice in every
+pair of \(x\) to obtain the low endpoint \(L\). This is at most the cost
+of using singletons throughout, so \(L\le9!(|x|+R)\).
+Switch the pairs of \(x\) to their more expensive choices one at a time.
+Each switch moves the interval supplied by the zeros by at most \(99!\).
+Since the interval has width \(\lfloor R/2\rfloor\ge99!\), successive
+intervals overlap. Each switch increases the upper endpoint by at least
+one, giving the claimed interval.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Write the decimal expansion of \(M!\) as \(x0^z\), with \(x\) ending in
+a nonzero digit. The number \(z\) of trailing zeros satisfies
+\[
+  \left\lfloor M/5\right\rfloor\le z
+    =\sum_{j\ge1}\left\lfloor M/5^j\right\rfloor\le M/4.
+\]
+Also \(D=\Theta(M\log M)\), by bounding \(M!\) above by \(M^M\) and below
+by the product of its largest \(\lfloor M/2\rfloor\) factors. Consequently
+\(|x|=D-z=\Theta(M\log M)\).
+
+Let \(d\) be the digit count of \(M\), put \(B=10^d\), and set \(t=2d\).
+Reserve the last \(t\) digits for a correction \(r\). For sufficiently large
+\(M\), the prefix \(x0^{z-t}\) satisfies Lemma~\ref{lem:pairs}. Let \(L\)
+be its low endpoint, put \(q=\lfloor |x|/2\rfloor\) and \(F=9!\), and
+note that \(L\le (D-t)F\).
+
+Take the least integer \(r\ge L+tF\) satisfying \(r\equiv M\pmod B\).
+Since \(M<B\le10M\), we have
+\[
+  L+tF\le r<L+tF+B\le DF+B<B^2=10^t
+\]
+for sufficiently large \(M\). Indeed, \(DF+B=O(M\log M)\) and \(B^2>M^2\).
+Thus adding \(r\) to \(M!\) fills only the reserved positions. In the
+\(t\)-digit representation of \(r\), padded with zeros as needed, the last
+\(d\) digits spell \(M\). Use those digits as one block and split the
+preceding suffix digits into singletons, with factorial sum \(S\le tF\).
+
+Since \(q=\Theta(M\log M)\) and \(tF+B=O(M)\), eventually
+\(L\le r-S\le L+q\). Choose a prefix partition realizing \(r-S\). The
+complete partition has factorial sum
+\[
+  (r-S)+S+M!=M!+r.
+\]
+The bound follows from \(r<DF+B\le DF+10M\). As \(M\) grows, these
+extended factorions are unbounded.
+\end{proof}
+
+\paragraph{Lean formalization.}
+The accompanying \texttt{ExtendedFactorions.lean} proves the construction
+with the bound \(r\le 9!D+20M\) and proves infinitude. The formalization
+uses integer bounds and a fixed reserve of zero pairs.
+
+\begin{thebibliography}{9}
+\bibitem{pickover}
+C.~A. Pickover, \emph{Keys to Infinity}, John Wiley \& Sons, 1995,
+Chap.~22, \emph{The Loneliness of the Factorions}.
+\bibitem{oeis}
+The OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences},
+entry \href{https://oeis.org/A182478}{A182478}.
+\end{thebibliography}
+\end{document}
