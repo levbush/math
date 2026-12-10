@@ -1,6 +1,6 @@
 name = "extended_factorions"
 version = "0.1.0"
-defaultTargets = ["ExtendedFactorions"]
+defaultTargets = ["ExtendedFactorions", "RadixFactorions", "AlgebraicRadices", "FactorionDensity", "RadixCoding"]
 
 [[require]]
 name = "mathlib"
@@ -9,3 +9,15 @@ rev = "v4.35.0"
 
 [[lean_lib]]
 name = "ExtendedFactorions"
+
+[[lean_lib]]
+name = "RadixFactorions"
+
+[[lean_lib]]
+name = "AlgebraicRadices"
+
+[[lean_lib]]
+name = "FactorionDensity"
+
+[[lean_lib]]
+name = "RadixCoding"
