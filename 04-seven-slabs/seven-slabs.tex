@@ -1,0 +1,97 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,tikz}
+\usepackage[margin=27mm,top=22mm,bottom=23mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A sectional obstruction to tiling a cube with seven slabs}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}[1]{\overline{#1}}
+\definecolor{sea}{gray}{.25}
+\definecolor{ink}{gray}{.1}
+\definecolor{rust}{gray}{.15}
+\definecolor{muted}{gray}{.35}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\title{\vspace{-1.6cm}\bfseries\Large A sectional obstruction to tiling a cube with seven slabs}
+\author{}\date{\vspace{-2.8em}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We exclude a tiling of a cube by one slab of each order from one through seven. We test lengths parallel to a common direction against two families of subset sums obtained from lines and planes. Of $16\,361$ dimension tuples satisfying the volume equation in the possible range, only seven pass the individual edge tests. None admits a compatible triple of directions.
+\end{abstract}
+
+\section{Introduction}
+A $k$-slab is a rectangular box with dimensions $k,ik,jk$ for positive integers $i,j$. Friedman \cite{F} asks for which $n$ a cube can be tiled by one $k$-slab for each $1\le k\le n$. The cases $n=1,3$ admit constructions. Jandhyala \cite{J} gives a general side bound and computational exclusions for $n=4,5,6$. We extend these exclusions by one order.
+\begin{theorem}
+No cube admits a tiling by one $k$-slab for each $1\le k\le7$.
+\end{theorem}
+A tiling is a finite covering by closed boxes with pairwise disjoint interiors. The following reduction allows the finite part of the proof to use dimensions alone.
+\section{Geometric reductions}
+\begin{lemma}Every box in a tiling of a cube has its edges parallel to edges of the cube.\end{lemma}
+\begin{proof}
+First consider the bottom face of the cube. The boxes meeting it in positive area tile it by rectangles. These rectangles are aligned with the square. Indeed, a rectangle sharing a segment with the boundary is aligned, and the alignment propagates across every shared edge segment. Any two rectangle interiors can be joined by a polygonal path avoiding the finitely many vertices and crossing edges transversely.
+
+All these boxes therefore have vertical sides. To see that this argument reaches every box, suppose some box is unaligned. Let $h$ be the lowest height attained by any unaligned box. The aligned boxes together with the exterior of the cube leave, just above $h$, a fixed open footprint $D$ available to unaligned boxes. It is a union of rectilinear regions, since there are only finitely many heights of horizontal faces of aligned boxes.
+
+For sufficiently small $\epsilon>0$, only unaligned boxes with minimum height $h$ can occupy $D$ at height $h+\epsilon$. By taking limits, their intersections with the plane at $h$ cover $D$. Those intersections are rectangles, segments or points. The rectangles alone cover the closure of $D$, since they form a finite closed union and the segments and points have empty interior. Each such rectangle lies in the closure of $D$, as is seen by approaching it from inside its box. Their interiors are disjoint, since each rectangle is the bottom of a box extending vertically upwards. The same edge propagation argument on each component aligns all those rectangles. This contradicts their origin in unaligned boxes.
+\end{proof}
+Write $s$ for the side of the cube. An axis-parallel line through its interior, away from box boundaries parallel to the line, expresses $s$ as a sum of integer lengths. The $6$- and $7$-slabs have disjoint interiors, so their projections must have disjoint interiors on at least one axis. Hence $s\ge 6+7=13$.
+
+The $k$-slab has volume $V_k\le k s^2$, since one dimension is $k$. Thus
+\[
+ s^3=\sum_{k=1}^7 V_k\le s^2\sum_{k=1}^7 k=28s^2,\qquad
+ \boxed{13\le s\le28}.
+\]
+\section{A necessary condition for each axis}
+For a fixed tuple of boxes, let $d=(d_1,\ldots,d_7)$ select one edge length from each box. For this to be the list of lengths parallel to a single axis, each $k$ must belong to a subset $I$ and a possibly different subset $J$ with
+\[
+ \underbrace{\sum_{i\in I}d_i=s}_{\text{line through box }k}
+ \qquad\text{and}\qquad
+ \underbrace{\sum_{j\in J}V_j/d_j=s^2}_{\text{plane through box }k}.
+\]
+Choose a point inside box $k$ with all coordinates avoiding all face coordinates. The parallel line and perpendicular plane through the point give the two identities by partitioning a segment and a square. Call a vector passing both tests \emph{admissible}.
+\begin{proposition}
+A tiling requires three admissible vectors, with repetitions allowed, whose entries at each index reproduce the dimensions of that box as a multiset.
+\end{proposition}
+\begin{proof}
+Take the three coordinate directions of a tiling. The preceding argument applies separately to each direction. The three lengths selected for each box are its edge lengths at a vertex.
+\end{proof}
+\section{Finite verification}
+For each $s$, enumerate triples $(k,b,c)$ with $k\le b\le c\le s$ and $k\mid b,c$. Keep tuples of total volume $s^3$. Form the admissible vectors by testing the $2^7$ subsets for each sum. The following counts refer to tuples of boxes, with each successive column imposing one more requirement.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{rrrrr}
+\toprule
+Side & Volume & At least one vector & All lengths represented & Compatible triple\\
+\midrule
+13 &580&154&0&0\\
+14 &2,095&972&6&0\\
+15 &4,463&805&0&0\\
+16 &3,789&363&1&0\\
+17 &365&6&0&0\\
+18 &1,780&240&0&0\\
+19 &33&0&0&0\\
+20 &379&11&0&0\\
+21 &2,848&46&0&0\\
+22 &26&0&0&0\\
+24 &3&0&0&0\\
+$23,25$--$28$ &0&0&0&0\\
+\midrule
+Total &16,361&2,597&7&\textbf{0}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Every distinct length of box $k$ must occur in position $k$ of some admissible vector. Finally try three admissible vectors $x,y,z$, allowing repetitions. For every $k$, the sorted triple $(x_k,y_k,z_k)$ must reproduce its box, including multiplicities. No tuple passes, so a tiling is impossible. 
+
+\textbf{Example.} At $s=16$ the sole remaining tuple before the last test has a $4\times16\times16$ box. Only one admissible vector has fourth entry $16$, namely $(4,2,12,16,10,6,14)$. Using it twice would require two edges of length $2$ in the $2\times12\times12$ box.
+\paragraph{Reproducibility.}
+The program \texttt{slabs.js} runs under Node.js without dependencies. It chooses boxes in decreasing order of $k$. After choosing order $k$, the remaining volume must lie in $[0,s^2 k(k-1)/2]$ by the volume bound. For each sum the program takes the union of index sets attaining the target, stopping once all seven indices occur. An axis is retained precisely when both unions are full. The final loop tries the Cartesian cube of the retained list. The quotients $V_j/d_j$ are integral and all intermediate integers are below $2^{53}$.
+\begin{thebibliography}{9}\small
+\bibitem{F} E. Friedman, Unsolved problems from Math Magic, Problem 6, December 2001. \url{https://erich-friedman.github.io/mathmagic/unsolved.html}.
+\bibitem{J} V. Jandhyala, Seven problems from Erich Friedman's \emph{Math Magic}, section on slab cubes, 2026. \url{https://vamshij.com/research/math-magic-problems/}.
+\end{thebibliography}
+\end{document}

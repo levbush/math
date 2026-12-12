@@ -1,0 +1,149 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,tikz}
+\usepackage[margin=29mm,top=25mm,bottom=26mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={An overlap bound for rich square-free words and the nine-letter maximum}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}[1]{\overline{#1}}
+\definecolor{sea}{gray}{.25}
+\definecolor{ink}{gray}{.1}
+\definecolor{rust}{gray}{.15}
+\definecolor{muted}{gray}{.35}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\title{\vspace{-1.6cm}\bfseries\Large An overlap bound for rich square-free words and the nine-letter maximum}
+\author{}\date{\vspace{-2.8em}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that the maximum length of a rich square-free word on nine letters is $629$. Starting from Vesti's special-letter decomposition, we bound the sum of two overlaps by the length of the intervening word minus one. This reduces the upper bound to a computation on eight-letter words. We give the reduction for general alphabet size and verify the lower bound directly.
+\end{abstract}
+
+\section{Introduction}
+A word is \emph{square-free} if it has no contiguous block $uu$ with $u$ nonempty. It is \emph{rich} if it has exactly one more distinct palindrome than its length, including the empty word. Write $\R u$ for reversal.
+Let $r(n)$ be the maximum length over an $n$-letter alphabet. This is finite by Pelantov\'a and Starosta \cite{PS}. Vesti \cite[\S2.1]{V} constructed words of lengths $291$ and $629$ on eight and nine letters respectively. The latter exceeds the length $583$ obtained by joining a word of length $291$ to its reversal across a fresh letter.
+\begin{theorem}We have $r(9)=629$.\end{theorem}
+Our contribution is an upper bound in terms of constrained extensions of shorter words. We include the computation of $r(8)$ as an input to the proof so that the verification is self-contained.
+\section{The special letters}
+We recall the decomposition of \cite[Lemmas 2.6, 2.7, 2.10 and Proposition 2.13]{V}, giving a proof of the part needed here. Throughout this section the ambient word is rich and square-free.
+
+Appending a letter introduces at most one palindrome. Only suffixes can be new, and every shorter palindromic suffix occurs as a prefix of the longest one. Thus every prefix of a rich word is rich. Reversal preserves richness, so every contiguous block is rich as well.
+
+Between consecutive occurrences of a letter, the intervening block is a palindrome. Indeed, in the factor from one occurrence to the next, the last letter must introduce a new palindrome. The singleton already occurred, so this palindrome must reach the first letter.
+
+Every nonempty palindromic factor has odd length, since a central double letter is forbidden. Its central letter occurs just once in that factor. Otherwise the nearest equal letters on both sides of the center give $c t c\R t c$. The preceding fact gives $t=\R t$, producing the square $(ct)^2$.
+\begin{lemma}
+Let $B$ be the last new letter encountered from the left. If the first two occurrences of $B$ enclose $p c\R p$, then $c$ does not occur after the second $B$.
+\end{lemma}
+\begin{proof}
+The gap is a nonempty odd palindrome, so the displayed form is forced and $c$ is absent from $p$. Since $c$ occurred before the first $B$, the palindrome between consecutive $c$'s forces the longer block
+\[
+                   c\R p B p c\R p B .
+\]
+We claim that $c$ never occurs after this block. Otherwise take the first subsequent letter $d$ outside the letters of $p$ and $B$. Such a letter exists because $c$ is one.
+
+If $d=c$, the palindrome between consecutive $c$'s starts with $\R p B$ and ends with $B p$. Two or more $B$'s would make every letter in it occur at least twice, contradicting uniqueness of its center. With one $B$ the gap is $\R p B p$, giving the square $(c\R p B p)^2$.
+If $d\ne c$, its preceding occurrence lies before the displayed block, since $B$ was the last new letter. In the palindrome between these occurrences of $d$, consider the subfactor from the first $B$ to the last $B$. It is itself a palindrome. It contains exactly one $c$, since the portion following the second $B$ up to $d$ uses only letters of $p$ and $B$. Its center is therefore the displayed $c$ between the two $B$'s. The entire palindrome between the two occurrences of $d$ has that same center. Reflecting the earlier $c$ immediately before $\R p B$ across this center gives another $c$ after the second $B$ and before $d$, contradicting the choice of $d$.
+\end{proof}
+\begin{proposition}
+For $n\ge3$ and $|w|>2r(n-1)+1$, a rich square-free word on $n$ letters has the form
+\[
+ w=u A\R y B y A\R y B v,
+\]
+where $y$ uses all $n-2$ letters other than $A,B$, and $u$ omits $B$ while $v$ omits $A$.
+\end{proposition}
+\begin{proof}
+Let $B$ be the last new letter from the left and $A$ the last new letter from the right. The prefix before the first $B$ and the suffix after the last $A$ each have length at most $r(n-1)$. Thus the first $B$ precedes the last $A$.
+If a second $B$ occurred at or before that last $A$, the center $c$ of the first gap between $B$'s would have to occur later than the second $B$. Indeed, $c=A$ places it at the last $A$, and $c\ne A$ places it somewhere to the right of that $A$. This contradicts the lemma. In particular $A\ne B$. By reversal there is no other $A$ in the interval either. Thus
+\[
+                  w=x\,B\,y\,A\,z,\qquad A,B\notin y .
+\]
+There is an $A$ in $x$ and a $B$ in $z$. Between the last $A$ of $x$ and the displayed $A$ is a palindrome containing just one $B$, so that $B$ is its center. The symmetric argument applies to the next $B$. Consequently
+\[
+            x=u A\R y,\qquad z=\R y B v .
+\]
+All $n-2$ remaining letters occur in $y$. If a letter were missing, its nearest occurrences on either side of $B y A$ would enclose a palindrome. Keeping just $A$ and $B$ in that palindrome would give $A^i B A B^j$ with $i,j\ge1$, impossible since the end letters differ.
+\end{proof}
+\section{An upper bound from two overlaps}
+Let $m=|y|$. Let $\ell$ be the length of the longest common suffix of $u$ and $y$, and $r$ the length of the longest common prefix of $v$ and $y$. If $\ell+r\ge m$, write $y=P Q$ with $|P|\le r$ and $|Q|\le\ell$. Now $u$ ends in $Q$ and $v$ starts with $P$. The following factor of $w$ is a square
+\[
+ \underbrace{Q A\R y B P}_{\text{first copy}}\,
+ \underbrace{Q A\R y B P}_{\text{second copy}} .
+\]
+Thus $\ell+r\le m-1$. This restriction allows the two sides to be optimized separately.
+For any rich square-free $y$ using $n-2$ letters, take a fresh symbol $*$ and set
+\[
+ F_y(i)=\max\{|y{*}t|:\ y{*}t\text{ rich and square-free},
+       \ \mathrm{lcp}(t,\R y)\le i\},
+\]
+where $t$ uses only those $n-1$ symbols and $\mathrm{lcp}$ is the length of the longest common prefix. Since $\R x=y A\R u$ and $z=\R y B v$, the inequality above gives
+\[
+ |w|\le m+2+\max_{0\le i<m}\bigl(F_y(i)+F_{\R y}(m-1-i)\bigr).
+\]
+Indeed, choose $i=\ell$. The two maxima may allow incompatible sides, which only enlarges the bound.
+Consequently, if $H(y)$ denotes the right side of this inequality, then
+\[
+ r(n)\le\max\left\{2r(n-1)+1,\ \max_y H(y)\right\}.
+\]
+Here the maximum over $y$ ranges over representatives up to bijective relabeling. Both maxima are finite. In computing $F_y$, a tail of length zero is always allowed. No assumption that a maximizing pair of tails fits together is needed.
+\section{Computation for nine letters}
+\subsection{The eight-letter input}
+Run \texttt{node enumerate.js 8}. Name letters in order of first occurrence. At each step try an old letter or the next fresh one. A fresh letter always works. Reject adjacent repeats. For each other old letter $a$, find the longest palindromic suffix $P$ preceded by $a$. Keep the extension only if such a $P$ exists and $aPa$ is new. This is exactly the richness test of Section 2. Reject squares by comparing adjacent blocks ending at the new position for every period whose halfway letter equals the final one. The traversal gives maxima $1,3,7,15,33,67,145,291$.
+The suffix search uses a palindromic tree \cite{RS}. For a fixed appended letter only the longest eligible suffix matters. Each shorter palindromic suffix of the extended word already occurs as a prefix of the longest one. The tree is restored after each recursive call. This traversal visits $1\,934\,977\,878$ classes using exactly eight letters.
+\subsection{Computing the constrained maxima}
+Run \texttt{node profiles.js 9}. Use the same traversal. At each seven-letter prefix $y$, introducing the eighth letter starts the tree of $y{*}t$. Skip that tree if $m+2+2(291)\le629$. For each tail keep a counter $h$ initially zero. Increment it on appending a letter precisely when the old tail length equals $h<m$ and the letter equals the $(m-h)$th symbol of $y$. A mismatch freezes the counter, so $h=\mathrm{lcp}(t,\R y)$ by induction. Record the greatest length for each exact overlap, then take running maxima to form $F_y$. Discard a side if $F_y(m-1)+291+m+2\le629$. Pair the remaining arrays by reversing $y$ and renaming by first appearance. A word equivalent to its reversal pairs with itself. An unmatched array has a discarded partner and is safe. The program aborts on any bound exceeding $629$.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Seven-letter prefixes tested &7,320,809\\
+Eight-letter extensions visited &1,425,830,911\\
+Arrays retained &145,323\\
+Reversal pairs tested, including self-pairs &61,070\\
+Unmatched arrays &26,369\\
+Pairs exceeding $629$ &\textbf{0}\\
+\bottomrule
+\end{tabular}
+\end{center}
+This rules out a word of length $630$ or more. The witness below gives equality. 
+\newpage
+\section{Equality}
+The following representative is Vesti's $w_9$ \cite[\S2.1]{V} with letters relabeled. Concatenate the rows, ignoring the position labels on the left.
+\begin{center}
+\begin{tabular}{@{}r@{\quad}l@{}}
+{\scriptsize\color{sea}1} & \texttt{5753135312\,1353135753\,1393135753\,1353121353\,1357531353\,1213124213}\\
+{\scriptsize\color{sea}61} & \texttt{1213531357\,5313531213\,5313575313\,9313575313\,5312135313\,5753135312}\\
+{\scriptsize\color{sea}121} & \texttt{1312421312\,1353121312\,4213161312\,4213121353\,1213124213\,1213531357}\\
+{\scriptsize\color{sea}181} & \texttt{5313531213\,1242131213\,5312131242\,1316131242\,1312135312\,1312428242}\\
+{\scriptsize\color{sea}241} & \texttt{1312135312\,1312421316\,1312421312\,1353121312\,4213121353\,1357531353}\\
+{\scriptsize\color{sea}301} & \texttt{1213124213\,1213531213\,1242131613\,1242131213\,5312131242\,1312135313}\\
+{\scriptsize\color{sea}361} & \texttt{5753135312\,1353135753\,1393135753\,1353121353\,1357531353\,1213124213}\\
+{\scriptsize\color{sea}421} & \texttt{1213531213\,1242131613\,1242131213\,5312131242\,1312135313\,5753135312}\\
+{\scriptsize\color{sea}481} & \texttt{1312421312\,1353121312\,4213161312\,4213121353\,1213124282\,4213121353}\\
+{\scriptsize\color{sea}541} & \texttt{1213124213\,1613124213\,1213531213\,1242131213\,5313575313\,5312131242}\\
+{\scriptsize\color{sea}601} & \texttt{1312135312\,1312421316\,131242131}\\
+\end{tabular}
+\end{center}
+Direct verification by \texttt{node check.js} compares each nonempty slice against its reversal and the immediately following slice of equal length. There are $630$ distinct palindromes including the empty word, and no square. This proves the lower bound and completes the proof of Theorem 1.
+
+For this word, $B=8$ and $A=9$. The outside words have lengths $236$ and $246$, and $|y|=145$. The last $44$ letters of $u$ match the end of $y$, while all $100$ letters of $v$ match its beginning. Only position $101$ of $y$ is left uncovered.
+\begin{center}
+\begin{tikzpicture}[x=.082cm,y=1cm,font=\small\sffamily]
+\fill[sea!16] (0,0) rectangle (100,.65);
+\fill[rust] (100,0) rectangle (101,.65);
+\fill[ink!12] (101,0) rectangle (145,.65);
+\node[text=sea] at (50,.33){Prefix shared with $v$ \quad $r=100$};
+\node[text=ink] at (123,.33){Suffix \quad $\ell=44$};
+\draw[rust] (100.5,0)--(100.5,-.17);
+\node[below,text=rust] at (100.5,-.16){one letter};
+\end{tikzpicture}
+\end{center}
+\begin{thebibliography}{9}\small
+\bibitem{PS} E. Pelantov\'a and \v S. Starosta, Languages invariant under more symmetries: overlapping factors versus palindromic richness, \emph{Discrete Math.} \textbf{313} (2013), 2432--2445. \href{https://doi.org/10.1016/j.disc.2013.07.002}{doi:10.1016/j.disc.2013.07.002}.
+\bibitem{RS} M. Rubinchik and A. M. Shur, EERTREE: An efficient data structure for processing palindromes in strings, \emph{European J. Combin.} \textbf{68} (2018), 249--265. \href{https://arxiv.org/abs/1506.04862}{arXiv:1506.04862}.
+\bibitem{V} J. Vesti, Rich square-free words, 2016. \href{https://arxiv.org/abs/1603.01058}{arXiv:1603.01058}.
+\end{thebibliography}
+\end{document}

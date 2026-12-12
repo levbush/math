@@ -1,0 +1,70 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,tikz}
+\usepackage[margin=27mm,top=22mm,bottom=23mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={An extremal obstruction for kings and knights}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}[1]{\overline{#1}}
+\definecolor{sea}{gray}{.25}
+\definecolor{ink}{gray}{.1}
+\definecolor{rust}{gray}{.15}
+\definecolor{muted}{gray}{.35}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\title{\vspace{-1.6cm}\bfseries\Large An extremal obstruction for kings and knights}
+\author{}\date{\vspace{-2.8em}}
+\begin{document}
+\maketitle
+\begin{abstract}
+If every king attacks at least two knights and kings are pairwise nonadjacent, some knight attacks at most two kings in any finite position containing a knight. We locate such a knight within four consecutive files in an extreme row. A periodic example shows the need for a boundary hypothesis.
+\end{abstract}
+
+\section{The finite obstruction}
+Friedman \cite{F} asks which pairs of prescribed attack counts can be realized by two types of chess pieces when attacks between like pieces are forbidden. We regard a position as a subset of $\mathbb Z^2$ with at most one piece per point. Kings attack at Chebyshev distance one and knights at squared Euclidean distance five.
+\begin{theorem}
+In a finite position containing a knight, assume no two kings are adjacent and every king attacks at least two knights. Translate the rightmost knight in the highest row of knights to $(0,0)$. Among the knights at $(x,0)$ with $-3\le x\le0$, at least one attacks at most two kings.
+\end{theorem}
+\begin{proof}
+Suppose all knights in this interval attack at least three kings.
+For such a knight at $(x,0)$, the four targets below it fall into two pairs
+\[
+ \{(x-2,-1),(x-1,-2)\},\qquad
+ \{(x+1,-2),(x+2,-1)\}.
+\]
+The squares in each pair are adjacent, so each pair contributes at most one king. A king at height $2$ or higher could attack no knight. Consequently, if $N_x$ denotes a knight at $(x,0)$ and $K_j$ a king at $(j,1)$, we have
+\[
+ N_x\quad\Longrightarrow\quad K_{x-2}\ \text{or}\ K_{x+2}.
+\]
+Each $K_j$ in turn needs at least two knights among $N_{j-1},N_j,N_{j+1}$.
+The knight $N_0$ forces $K_{-2}$, since $K_2$ could reach no knight. Also $N_{-1}$ is impossible. It would need $K_{-3}$, adjacent to $K_{-2}$, or $K_1$, which could reach only $N_0$.
+
+The king $K_{-2}$ now forces both $N_{-3}$ and $N_{-2}$. The latter needs $K_{-4}$ or $K_0$. Since $N_{-1}$ is absent, $K_0$ could reach only $N_0$. Thus $K_{-4}$ is forced.
+
+The knight $N_{-3}$ needs $K_{-5}$ or $K_{-1}$. These would be adjacent to $K_{-4}$ and $K_{-2}$ respectively. Neither is possible.
+\end{proof}
+\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=.89cm,font=\sffamily]
+\foreach \x in {-5,...,2}{
+ \node[above,text=muted,font=\small] at (\x,1.55){$\x$};
+ \foreach \y in {0,1} \draw[muted!40] (\x-.5,\y-.5) rectangle (\x+.5,\y+.5);}
+\foreach \x in {-4,-2} \node[fill=sea,circle,text=white,minimum size=6mm] at (\x,1){\bfseries K};
+\foreach \x in {-3,-2,0} \node[fill=ink,rounded corners=1pt,text=white,minimum size=6mm] at (\x,0){\bfseries N};
+\foreach \x in {-5,-1} \node[text=rust] at (\x,1){\Large$\times$};
+\node[text=rust] at (-1,0){\Large$\times$};
+\node[left,text=muted] at (-5.6,1){$y=1$};
+\node[left,text=muted] at (-5.6,0){$y=0$};
+\end{tikzpicture}
+
+{\small\color{muted}Crosses exclude kings in the upper row and knights in the lower row.}
+\end{center}
+\section{Consequences}
+In the notation of \cite{F}, this excludes both $(N,K)=(3,2)$ and $(3,3)$. The argument permits attacks between knights and imposes no upper bound on the number of knights attacked by a king.
+
+On the entire lattice place kings at $(2i,2j)$ and knights at $(2i+1,2j)$ for all integers $i,j$. Each king attacks its two horizontal neighbors only. Each knight attacks the four kings displaced by $(\pm1,\pm2)$. Neither type attacks itself, since differences between like pieces have both coordinates even. The degree bound therefore fails for infinite positions.
+\begin{thebibliography}{9}\small
+\bibitem{F} E. Friedman, Problem of the Month, February 2007, \emph{Math Magic}, Kings and Knights table. \url{https://erich-friedman.github.io/mathmagic/0207.html}.
+\end{thebibliography}
+\end{document}

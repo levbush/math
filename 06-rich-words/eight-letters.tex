@@ -1,0 +1,89 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,tikz}
+\usepackage[margin=27mm,top=22mm,bottom=23mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The maximum length of a rich square-free word on eight letters}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}[1]{\overline{#1}}
+\definecolor{sea}{gray}{.25}
+\definecolor{ink}{gray}{.1}
+\definecolor{rust}{gray}{.15}
+\definecolor{muted}{gray}{.35}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\title{\vspace{-1.6cm}\bfseries\Large The maximum length of a rich square-free word on eight letters}
+\author{}\date{\vspace{-2.8em}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We enumerate rich square-free words on at most eight letters up to permutation of the alphabet. There are $1\,934\,977\,878$ classes using all eight letters. The maximum length is $291$, attaining Vesti's lower bound, and exactly twenty classes attain it. We give an explicit representative and describe the exhaustive search.
+\end{abstract}
+
+\section{Introduction}
+A \emph{factor} is a contiguous block. A word of length $n$ is \emph{rich} if it contains $n+1$ distinct palindromic factors, counting the empty word. It is \emph{square-free} if it contains no factor $uu$ with $u$ nonempty.
+Pelantov\'a and Starosta \cite{PS} established finiteness of the maximum length $r(k)$ over a fixed alphabet of size $k$. Vesti \cite[\S2]{V} reports exact values through seven letters and constructs a word of length $291$ on eight letters. We resolve the upper bound for this case.
+\begin{theorem}
+We have $r(8)=291$. Up to permutations of the alphabet, exactly twenty words attain this length.
+\end{theorem}
+A word and its reversal count separately unless they are related by a permutation of the alphabet. In particular the number of extremal words on a fixed labeled alphabet is $20\cdot8!=806\,400$, since all letters occur.
+\section{The enumeration}
+\begin{lemma}
+An extension of a rich word by a letter is rich precisely when its longest palindromic suffix does not occur in the original word.
+\end{lemma}
+\begin{proof}
+Appending a letter can introduce at most one new palindrome. Indeed, every new factor ends at the last position. Among palindromic suffixes, any shorter one is also a prefix of the longest, so it already occurred before the last position.
+The original word already attains the bound, so one new palindrome is necessary and sufficient.
+\end{proof}
+Relabel each word by order of first appearance. After $k$ distinct letters, the next symbol may be one of $1,\ldots,k$ or, if $k<8$, the single new symbol $k+1$. This selects exactly one representative of every renaming class. A new letter automatically passes both tests, since it introduces a singleton and cannot end a square.
+\subsection{Palindromic suffixes}
+We use a backtracking version of the palindromic tree of Rubinchik and Shur \cite{RS}.
+The search stores one node per distinct nonempty palindrome in the current prefix. A node points to its longest proper nonempty palindromic suffix, or to $0$ if none exists. Following these links from the longest suffix lists all nonempty palindromic suffixes in decreasing length.
+
+Skip the last letter, which would form an immediate square. For each suffix $P$ preceded by a letter $a$, appending $a$ makes $aPa$ a suffix. Consider only the first such $P$ for each $a$. This gives the longest possible $aPa$. If there is no such $P$, the longest suffix is the old singleton $a$, so richness fails. If the node for $aPa$ already exists, the same test fails.
+
+For a new node, find its suffix link by continuing down the links of $P$ to the first shorter suffix $Q$ preceded by $a$. Use the node for $aQa$, or the singleton $a$ if no $Q$ qualifies. This node already exists by the shorter-suffix argument. No even palindrome is needed, since its central two letters would be equal.
+
+Finally let $t$ be the new position. Every possible new square has period $d=t-u$ for a previous occurrence $u$ of $a$ with $2u\ge t$. Compare the two length-$d$ blocks ending at $u$ and $t$. Reject on equality. Otherwise recurse and undo the new node and occurrence on return.
+\section{Results and verification}
+The following table counts every visited nonempty prefix, including those that admit further extensions. The first column counts letters actually used.
+\begin{center}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{rrrr}
+\toprule
+Letters used & Renaming classes & Maximum length & Classes at maximum\\
+\midrule
+1&1&1&1\\
+2&2&3&1\\
+3&9&7&2\\
+4&91&15&5\\
+5&2,027&33&3\\
+6&96,505&67&8\\
+7&9,567,114&145&8\\
+8&1,934,977,878&\textbf{291}&20\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every valid nonempty word has a unique parent obtained by deleting its last letter. Thus the completed traversal counts each class once, proving the theorem. 
+The traversal is reproduced by \texttt{node enumerate.js 8}. Each active nonempty palindrome has the index of the unique prefix that introduced it. Returning from a recursive call restores the previous tree. Storage exhaustion aborts the computation rather than truncating a branch. The completed run did not reach this guard.
+\subsection{An extremal representative}
+The first longest word returned by the traversal follows. The left column gives starting positions. Spaces and line breaks are omitted when concatenating the digits.
+\begin{center}
+\begin{tabular}{@{}r@{\quad}l@{}}
+{\scriptsize\color{sea}1} & \texttt{1213121415\,1412131214\,1213161312\,1412131214\,1514121312\,1412131613}\\
+{\scriptsize\color{sea}61} & \texttt{1213161716\,1312131613\,1214121316\,1312131617\,1613121318\,1312131617}\\
+{\scriptsize\color{sea}121} & \texttt{1613121316\,1312141213\,1613121316\,1716131213\,1613121412\,1312141514}\\
+{\scriptsize\color{sea}181} & \texttt{1213121412\,1316131213\,1617161312\,1316131214\,1213161312\,1316171613}\\
+{\scriptsize\color{sea}241} & \texttt{1213181312\,1316171613\,1213161312\,1412131613\,1213161716\,1}\\
+\end{tabular}
+\end{center}
+
+The separate program \texttt{check.js} tests the displayed word without using the search algorithm. It takes each nonempty slice, compares it with its reversal and with the equally long block immediately following it, and collects palindromes in a set. It finds $292$ distinct palindromes including the empty word, and no square.
+\begin{thebibliography}{9}\small
+\bibitem{PS} E. Pelantov\'a and \v S. Starosta, Languages invariant under more symmetries: overlapping factors versus palindromic richness, \emph{Discrete Math.} \textbf{313} (2013), 2432--2445. \href{https://doi.org/10.1016/j.disc.2013.07.002}{doi:10.1016/j.disc.2013.07.002}.
+\bibitem{RS} M. Rubinchik and A. M. Shur, EERTREE: An efficient data structure for processing palindromes in strings, \emph{European J. Combin.} \textbf{68} (2018), 249--265. \href{https://arxiv.org/abs/1506.04862}{arXiv:1506.04862}.
+\bibitem{V} J. Vesti, Rich square-free words, 2016. \href{https://arxiv.org/abs/1603.01058}{arXiv:1603.01058}.
+\end{thebibliography}
+\end{document}
